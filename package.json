@@ -1,0 +1,20 @@
+{
+  "name": "guarita",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "senha": "node senha.mjs",
+    "demo": "node server.mjs --demo",
+    "start": "node --env-file=.env server.mjs",
+    "test": "node --test testes/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "dompurify": "^3.5.2",
+    "marked": "^18.4.4"
+  }
+}

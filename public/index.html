@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Guarita</title>
+<meta name="theme-color" content="#27335c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guarita">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-tela="carregando">
+<main id="entrar" class="entrar">
+  <form id="form-entrar">
+    <h1>Guarita</h1>
+    <p>Seu agente de IA, sempre de guarda.</p>
+    <input type="text" name="username" value="guarita" autocomplete="username" hidden>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button class="principal">Entrar</button>
+    <p id="erro-entrar" class="erro" role="alert"></p>
+  </form>
+</main>
+<div id="app" class="app">
+  <aside class="lado">
+    <header class="topo">
+      <div class="topo-linha"><h1>Guarita</h1><span id="situacao" class="situacao"></span></div>
+      <div id="faixa" class="faixa" role="img"></div>
+      <div class="faixa-legenda"><span>há 24 horas</span><span id="ligado"></span><span>agora</span></div>
+      <button id="ver-maquina" class="maquina-botao" aria-expanded="false" aria-controls="maquina">Ver a máquina</button>
+      <div id="maquina" class="maquina" hidden></div>
+    </header>
+    <div id="vaga-lista"></div>
+    <button id="nova" class="principal nova">Nova conversa</button>
+    <nav id="filtros" class="filtros" aria-label="Filtrar por projeto"></nav>
+    <ul id="lista" class="lista"></ul>
+    <button id="sair" class="discreto sair">Sair deste aparelho</button>
+  </aside>
+  <section class="conversa" aria-label="Conversa">
+    <header class="barra">
+      <button id="voltar" class="discreto voltar" aria-label="Voltar para as conversas"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="barra-texto"><h2 id="titulo"></h2><p id="onde"></p></div>
+      <button id="renomear" class="discreto">Renomear</button>
+    </header>
+    <div id="fio" class="fio"><div id="itens" class="itens"></div><div id="ao-vivo" class="itens" aria-live="polite"></div></div>
+    <div id="pedidos" class="pedidos" aria-live="assertive"></div>
+    <div id="vaga-conversa">
+      <div id="robo" class="robo" data-estado="dormindo">
+        <button id="robo-tocar" type="button" class="robo-tocar" aria-label="Falar com Pingo">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <path class="r-haste" d="M60 30V17"/><circle class="r-halo" cx="60" cy="13" r="12"/><circle class="r-luz" cx="60" cy="13" r="7"/>
+            <path class="r-corpo" d="M34 120c0-15 10-23 26-23s26 8 26 23z"/>
+            <g class="r-braco"><path d="M82 114L107 99"/><circle cx="110" cy="96" r="8"/></g>
+            <g class="r-cabeca"><rect class="r-orelha" x="9" y="52" width="12" height="24" rx="6"/><rect class="r-orelha" x="99" y="52" width="12" height="24" rx="6"/>
+              <rect class="r-casco" x="16" y="29" width="88" height="70" rx="27"/><rect class="r-tela" x="25" y="39" width="70" height="50" rx="19"/>
+              <g class="r-olhos"><rect class="r-olho" x="40" y="51" width="10" height="16" rx="5"/><rect class="r-olho" x="70" y="51" width="10" height="16" rx="5"/></g>
+              <rect id="robo-boca" class="r-boca" x="51" y="74" width="18" height="6" rx="3"/></g>
+          </svg>
+        </button>
+        <div class="robo-texto">
+          <p class="robo-cima"><b id="robo-chama">Pingo</b><button id="robo-ajustar" type="button" class="discreto">Ajustes</button></p>
+          <p id="robo-diz" class="robo-diz" role="status"></p>
+          <label class="modo"><input id="robo-chamar" type="checkbox"> <span id="robo-rotulo"></span></label>
+        </div>
+      </div>
+    </div>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+    <form id="compor" class="compor">
+      <fieldset id="escolha" class="escolha"><legend>Onde ele vai trabalhar</legend><div id="escolha-projetos" class="filtros"></div></fieldset>
+      <div class="compor-linha">
+        <textarea id="texto" rows="1" placeholder="Peça ao agente" aria-label="Mensagem" enterkeyhint="enter"></textarea>
+        <button id="parar" type="button" class="parar" hidden>Parar</button>
+        <button id="enviar" class="principal">Enviar</button>
+      </div>
+    </form>
+  </section>
+</div>
+<dialog id="robo-ajustes" class="ajustes" aria-labelledby="ajustes-titulo">
+  <form id="form-robo">
+    <h2 id="ajustes-titulo">Ajustes do robô</h2>
+    <label for="robo-nome">Nome que ele atende</label>
+    <input id="robo-nome" autocomplete="off" maxlength="14" required>
+    <label for="robo-voz">Voz deste aparelho</label>
+    <div class="ajustes-voz"><select id="robo-voz"></select><button id="robo-provar" type="button">Ouvir</button></div>
+    <p>Com o microfone ligado, o navegador pode mandar o áudio para a Apple ou o Google transcrever. Para o agente só vai o que você diz depois do nome, depois de tocar no robô ou logo após ele responder.</p>
+    <p id="robo-erro" class="erro" role="alert"></p>
+    <div class="ajustes-botoes"><button id="robo-fechar" type="button">Cancelar</button><button class="principal">Salvar</button></div>
+  </form>
+</dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
